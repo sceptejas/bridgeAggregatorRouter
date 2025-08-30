@@ -1,0 +1,94 @@
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 222 47% 2%;
+    --foreground: 210 20% 98%;
+
+    --card: 222 47% 4%;
+    --card-foreground: 210 20% 98%;
+
+    --popover: 222 47% 4%;
+    --popover-foreground: 210 20% 98%;
+
+    --primary: 142 76% 36%;
+    --primary-foreground: 210 20% 98%;
+
+    --secondary: 217 19% 12%;
+    --secondary-foreground: 210 20% 98%;
+
+    --muted: 217 19% 8%;
+    --muted-foreground: 215 16% 57%;
+
+    --accent: 142 76% 36%;
+    --accent-foreground: 210 20% 98%;
+
+    --destructive: 0 63% 31%;
+    --destructive-foreground: 210 20% 98%;
+
+    --border: 217 19% 12%;
+    --input: 217 19% 12%;
+    --ring: 142 76% 36%;
+
+    --radius: 1rem;
+
+    /* Custom design tokens */
+    --gradient-primary: linear-gradient(135deg, hsl(142 76% 36%) 0%, hsl(164 76% 36%) 100%);
+    --gradient-card: linear-gradient(135deg, hsl(222 47% 4%) 0%, hsl(222 47% 6%) 100%);
+    --shadow-glow: 0 0 20px hsla(142, 76%, 36%, 0.15);
+    --shadow-card: 0 8px 32px hsla(222, 47%, 1%, 0.4);
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    background: radial-gradient(ellipse at top, hsl(222 47% 3%) 0%, hsl(222 47% 1%) 100%);
+    min-height: 100vh;
+  }
+
+  .glass-card {
+    background: linear-gradient(135deg, hsl(222 47% 4% / 0.8) 0%, hsl(222 47% 6% / 0.6) 100%);
+    backdrop-filter: blur(12px);
+    border: 1px solid hsl(217 19% 12% / 0.5);
+  }
+
+  .gradient-primary {
+    background: var(--gradient-primary);
+  }
+
+  .glow {
+    box-shadow: var(--shadow-glow);
+  }
+
+  .card-shadow {
+    box-shadow: var(--shadow-card);
+  }
+}
+
+@layer components {
+  .bridge-card {
+    @apply glass-card rounded-2xl p-6 transition-all duration-300 hover:scale-[1.02] hover:shadow-lg cursor-pointer;
+  }
+
+  .bridge-card.selected {
+    @apply ring-2 ring-primary glow;
+  }
+
+  .input-field {
+    @apply bg-muted border-border rounded-xl px-4 py-3 text-foreground placeholder-muted-foreground focus:ring-2 focus:ring-primary focus:border-transparent transition-all duration-200;
+  }
+
+  .btn-primary {
+    @apply gradient-primary text-primary-foreground rounded-xl px-6 py-3 font-semibold transition-all duration-200 hover:scale-105 glow hover:shadow-xl disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:scale-100;
+  }
+
+  .btn-secondary {
+    @apply bg-secondary text-secondary-foreground rounded-xl px-6 py-3 font-semibold transition-all duration-200 hover:bg-secondary/80 border border-border;
+  }
+}
